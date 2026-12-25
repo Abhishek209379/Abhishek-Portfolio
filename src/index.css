@@ -1,22 +1,22 @@
 :root {
-  --bg: #0c1220;
-  --bg-soft: #121a2c;
-  --surface: rgba(148, 163, 199, 0.07);
-  --surface-strong: rgba(148, 163, 199, 0.12);
-  --border: rgba(148, 163, 199, 0.16);
-  --text: #eef2fb;
-  --muted: #a6b2ca;
-  --accent: #f2b657;
-  --accent-soft: rgba(242, 182, 87, 0.16);
-  --accent-2: #7c9eff;
-  --accent-2-soft: rgba(124, 158, 255, 0.16);
-  --radius-lg: 28px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
+  --bg: #07090f;
+  --bg-soft: #101624;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --border: rgba(232, 214, 184, 0.12);
+  --text: #f5f3ee;
+  --muted: #b7b3a8;
+  --accent: #e8b86d;
+  --accent-soft: rgba(232, 184, 109, 0.16);
+  --accent-2: #9bb0ff;
+  --accent-2-soft: rgba(155, 176, 255, 0.14);
+  --radius-lg: 32px;
+  --radius-md: 22px;
+  --radius-sm: 14px;
   --radius-pill: 999px;
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
-  font-size: 18px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.7;
   font-weight: 400;
   color: var(--text);
   background: var(--bg);
@@ -40,14 +40,26 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background:
-    radial-gradient(60rem 34rem at 82% -10%, rgba(242, 182, 87, 0.14), transparent 60%),
-    radial-gradient(52rem 30rem at -10% 12%, rgba(124, 158, 255, 0.16), transparent 55%),
-    radial-gradient(48rem 40rem at 50% 120%, rgba(124, 158, 255, 0.08), transparent 60%),
+    radial-gradient(48rem 28rem at 88% -8%, rgba(232, 184, 109, 0.16), transparent 58%),
+    radial-gradient(42rem 26rem at -8% 18%, rgba(155, 176, 255, 0.14), transparent 52%),
+    radial-gradient(36rem 24rem at 50% 110%, rgba(232, 184, 109, 0.08), transparent 60%),
     var(--bg);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
 #root {
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -62,9 +74,5 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }

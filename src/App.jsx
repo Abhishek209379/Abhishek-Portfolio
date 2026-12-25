@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import {
   education,
   experience,
@@ -11,20 +12,27 @@ import {
 import ProtectedText from './components/ProtectedText'
 import Reveal from './components/Reveal'
 import CountUp from './components/CountUp'
+import ScrollProgress from './components/ScrollProgress'
+import AmbientField from './components/AmbientField'
+import TiltCard from './components/TiltCard'
+import TechMarquee from './components/TechMarquee'
 import profilePhoto from './assets/profile-photo.jpg'
+import { fadeUp, staggerParent, viewportOnce } from './lib/motion'
 import './App.css'
 
 const navLinks = [
-  { href: '#skills', label: 'Skills' },
-  { href: '#work', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-  { href: '#about', label: 'About' },
+  { href: '#skills', id: 'skills', label: 'Skills' },
+  { href: '#work', id: 'work', label: 'Experience' },
+  { href: '#projects', id: 'projects', label: 'Projects' },
+  { href: '#contact', id: 'contact', label: 'Contact' },
+  { href: '#about', id: 'about', label: 'About' },
 ]
 
 function App() {
+  const reduced = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -33,16 +41,43 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const nodes = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target?.id) setActive(visible.target.id)
+      },
+      { rootMargin: '-40% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="page">
+      <ScrollProgress />
+      <AmbientField />
+
       <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
-        <a className="logo" href="#top">
+        <motion.a
+          className="logo"
+          href="#top"
+          whileHover={reduced ? undefined : { scale: 1.06, rotate: -4 }}
+          whileTap={{ scale: 0.96 }}
+        >
           AG
-        </a>
+        </motion.a>
         <button
-          className="menu-btn"
+          className={`menu-btn ${menuOpen ? 'menu-btn--open' : ''}`}
           type="button"
           aria-expanded={menuOpen}
           aria-label="Toggle navigation"
@@ -51,45 +86,127 @@ function App() {
           <span />
           <span />
         </button>
-        <nav className={menuOpen ? 'nav-links nav-links--open' : 'nav-links'}>
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={closeMenu}>
-              {link.label}
-            </a>
-          ))}
-          <a className="nav-cta" href={profile.resumeFile} download onClick={closeMenu}>
-            Resume
-          </a>
-        </nav>
+        <LayoutGroup>
+          <nav className="nav-links nav-links--desktop">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={active === link.id ? 'is-active' : ''}
+                onClick={closeMenu}
+              >
+                {active === link.id && (
+                  <motion.span className="nav-pill" layoutId="nav-pill" />
+                )}
+                <span>{link.label}</span>
+              </a>
+            ))}
+            <motion.a
+              className="nav-cta"
+              href={profile.resumeFile}
+              download
+              whileHover={reduced ? undefined : { y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Resume
+            </motion.a>
+          </nav>
+        </LayoutGroup>
       </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="nav-links nav-links--mobile"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={closeMenu}>
+                {link.label}
+              </a>
+            ))}
+            <a className="nav-cta" href={profile.resumeFile} download onClick={closeMenu}>
+              Resume
+            </a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
 
       <main id="top">
         <section className="hero">
-          <div className="hero-copy hero-copy--in">
-            <p className="eyebrow hero-in-1">Software engineer · Vadodara</p>
-            <h1 className="hero-in-2">{profile.name}</h1>
-            <div className="hero-in-3">
+          <motion.div
+            className="hero-copy"
+            variants={staggerParent}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.p className="eyebrow" variants={fadeUp}>
+              <span className="live-dot" aria-hidden="true" />
+              {profile.role} · {profile.location.split(',')[0]}
+            </motion.p>
+            <motion.h1 variants={fadeUp}>{profile.name}</motion.h1>
+            <motion.div variants={fadeUp}>
               <ProtectedText className="hero-lead" data={profile.heroLeadEncoded} />
-            </div>
-            <div className="hero-meta hero-in-4">
+            </motion.div>
+            <motion.div className="hero-meta" variants={fadeUp}>
               <span>{profile.experience} experience</span>
               <span>{profile.location}</span>
               <span>React · Node · GraphQL · MongoDB</span>
-            </div>
-            <div className="hero-actions hero-in-5">
-              <a className="btn btn--primary" href="#projects">
+            </motion.div>
+            <motion.div className="hero-actions" variants={fadeUp}>
+              <motion.a
+                className="btn btn--primary"
+                href="#projects"
+                whileHover={reduced ? undefined : { y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
                 View projects
-              </a>
-              <a className="btn btn--ghost" href={profile.emailHref}>
+              </motion.a>
+              <motion.a
+                className="btn btn--ghost"
+                href={profile.emailHref}
+                whileHover={reduced ? undefined : { y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
                 Get in touch
-              </a>
-            </div>
-          </div>
-          <div className="hero-portrait hero-portrait--in">
-            <div className="hero-portrait-glow" aria-hidden="true" />
+              </motion.a>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            className="hero-portrait"
+            initial={{ opacity: 0, scale: 0.9, y: 28 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <motion.div
+              className="hero-ring"
+              aria-hidden="true"
+              animate={reduced ? undefined : { rotate: 360 }}
+              transition={{ duration: 28, ease: 'linear', repeat: Infinity }}
+            />
+            <motion.div
+              className="hero-portrait-glow"
+              aria-hidden="true"
+              animate={reduced ? undefined : { y: [0, -10, 0], scale: [1, 1.04, 1] }}
+              transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
+            />
             <img src={profilePhoto} alt={profile.name} />
-          </div>
+            <motion.div
+              className="hero-badge"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.6 }}
+            >
+              Open to full-stack roles
+            </motion.div>
+          </motion.div>
         </section>
+
+        <TechMarquee />
 
         <section className="stats">
           {impactStats.map((stat, index) => (
@@ -107,18 +224,24 @@ function App() {
             <p className="eyebrow">Skills</p>
             <h2>The stack I work with every day</h2>
           </Reveal>
-          <div className="skill-grid">
-            {skillGroups.map((group, index) => (
-              <Reveal as="article" key={group.title} delay={index * 90} className="card">
+          <motion.div
+            className="skill-grid"
+            variants={staggerParent}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+          >
+            {skillGroups.map((group) => (
+              <TiltCard key={group.title} className="card" variants={fadeUp}>
                 <h3>{group.title}</h3>
                 <ul>
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </Reveal>
+              </TiltCard>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         <section id="work" className="section">
@@ -127,6 +250,9 @@ function App() {
             <h2>Where the work happens</h2>
           </Reveal>
           <Reveal as="article" className="timeline-card">
+            <div className="timeline-rail" aria-hidden="true">
+              <span />
+            </div>
             <div className="timeline-meta">
               <h3>
                 {experience.role}
@@ -149,20 +275,27 @@ function App() {
           </Reveal>
           <div className="project-grid">
             {projects.map((project, index) => (
-              <Reveal as="article" key={project.name} delay={index * 90} className="project-card">
-                <div className="project-top">
-                  <h3>
-                    {project.name}
-                    {project.current && <span className="current-badge">Current</span>}
-                  </h3>
-                  <span>{project.duration}</span>
-                </div>
-                <p className="project-desc">{project.description}</p>
-                <ul className="tags">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
+              <Reveal
+                as="div"
+                key={project.name}
+                delay={index * 70}
+                className={project.current ? 'project-span' : undefined}
+              >
+                <TiltCard className={`project-card ${project.current ? 'project-card--featured' : ''}`}>
+                  <div className="project-top">
+                    <h3>
+                      {project.name}
+                      {project.current && <span className="current-badge">Current</span>}
+                    </h3>
+                    <span>{project.duration}</span>
+                  </div>
+                  <p className="project-desc">{project.description}</p>
+                  <ul className="tags">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -195,20 +328,39 @@ function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <Reveal className="section-heading">
-            <p className="eyebrow">Contact</p>
-            <h2>Let’s build something solid</h2>
-          </Reveal>
-          <Reveal as="p" delay={80} className="prose">
-            Open to full-stack roles and product engineering conversations.
-            Reach out by email or phone.
-          </Reveal>
-          <Reveal delay={160} className="contact-links">
-            <a href={profile.emailHref}>{profile.email}</a>
-            <a href={profile.phoneHref}>{profile.phone}</a>
-            <a href={profile.resumeFile} download>
-              Download resume
-            </a>
+          <Reveal className="contact-panel">
+            <div className="section-heading">
+              <p className="eyebrow">Contact</p>
+              <h2>Let’s build something solid</h2>
+            </div>
+            <p className="prose">
+              Open to full-stack roles and product engineering conversations.
+              Reach out by email or phone.
+            </p>
+            <div className="contact-links">
+              <motion.a
+                href={profile.emailHref}
+                whileHover={reduced ? undefined : { y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {profile.email}
+              </motion.a>
+              <motion.a
+                href={profile.phoneHref}
+                whileHover={reduced ? undefined : { y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {profile.phone}
+              </motion.a>
+              <motion.a
+                href={profile.resumeFile}
+                download
+                whileHover={reduced ? undefined : { y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                Download resume
+              </motion.a>
+            </div>
           </Reveal>
         </section>
 
@@ -234,7 +386,7 @@ function App() {
       <footer className="footer">
         <p>
           © {new Date().getFullYear()} {profile.name}. Built with React and
-          Yarn.
+          Motion.
         </p>
       </footer>
     </div>

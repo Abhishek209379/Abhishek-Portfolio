@@ -32,6 +32,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
           ["@vitejs/plugin-react", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:6.1.1"],\
           ["abhishek-portfolio", "workspace:."],\
+          ["motion", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:15.0.3"],\
           ["oxlint", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:1.86.0"],\
           ["react", "npm:19.3.0"],\
           ["react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
@@ -456,6 +457,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
           ["@vitejs/plugin-react", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:6.1.1"],\
           ["abhishek-portfolio", "workspace:."],\
+          ["motion", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:15.0.3"],\
           ["oxlint", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:1.86.0"],\
           ["react", "npm:19.3.0"],\
           ["react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
@@ -527,6 +529,38 @@ const RAW_RUNTIME_STATE =
         "packagePeers": [\
           "@types/picomatch",\
           "picomatch"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["framer-motion", [\
+      ["npm:15.0.3", {\
+        "packageLocation": "../../../AppData/Local/Yarn/Berry/cache/framer-motion-npm-15.0.3-bae9e1e545-10c0.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["framer-motion", "npm:15.0.3"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:7bb4ba6a009e14028b663808320d554ffaad526b793eba8142425fdb177f1d4b1d3be94bac391f5f9499cc038af108dd67789fb8035628e8696132dc18d0bb95#npm:15.0.3", {\
+        "packageLocation": "./.yarn/__virtual__/framer-motion-virtual-2a8283b9ab/4/AppData/Local/Yarn/Berry/cache/framer-motion-npm-15.0.3-bae9e1e545-10c0.zip/node_modules/framer-motion/",\
+        "packageDependencies": [\
+          ["@types/react", "npm:19.3.0"],\
+          ["@types/react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
+          ["@types/remix", null],\
+          ["framer-motion", "virtual:7bb4ba6a009e14028b663808320d554ffaad526b793eba8142425fdb177f1d4b1d3be94bac391f5f9499cc038af108dd67789fb8035628e8696132dc18d0bb95#npm:15.0.3"],\
+          ["motion-dom", "npm:15.0.3"],\
+          ["motion-utils", "npm:15.0.0"],\
+          ["react", "npm:19.3.0"],\
+          ["react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
+          ["remix", null]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/remix",\
+          "react-dom",\
+          "react",\
+          "remix"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -694,6 +728,56 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["minipass", "npm:7.1.3"],\
           ["minizlib", "npm:3.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["motion", [\
+      ["npm:15.0.3", {\
+        "packageLocation": "../../../AppData/Local/Yarn/Berry/cache/motion-npm-15.0.3-97cf6cdc5b-10c0.zip/node_modules/motion/",\
+        "packageDependencies": [\
+          ["motion", "npm:15.0.3"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:15.0.3", {\
+        "packageLocation": "./.yarn/__virtual__/motion-virtual-7bb4ba6a00/4/AppData/Local/Yarn/Berry/cache/motion-npm-15.0.3-97cf6cdc5b-10c0.zip/node_modules/motion/",\
+        "packageDependencies": [\
+          ["@types/react", "npm:19.3.0"],\
+          ["@types/react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
+          ["@types/remix", null],\
+          ["framer-motion", "virtual:7bb4ba6a009e14028b663808320d554ffaad526b793eba8142425fdb177f1d4b1d3be94bac391f5f9499cc038af108dd67789fb8035628e8696132dc18d0bb95#npm:15.0.3"],\
+          ["motion", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:15.0.3"],\
+          ["react", "npm:19.3.0"],\
+          ["react-dom", "virtual:c37082b21a1f1822e3b278f7ab36ae312ca36fb4a09bf14cc6e3c09d4f28ae7853410fdc2a05bbb27b088f7768f8c8faaf8dc4ab198ae3116359a017266d5551#npm:19.3.0"],\
+          ["remix", null]\
+        ],\
+        "packagePeers": [\
+          "@types/react-dom",\
+          "@types/react",\
+          "@types/remix",\
+          "react-dom",\
+          "react",\
+          "remix"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["motion-dom", [\
+      ["npm:15.0.3", {\
+        "packageLocation": "../../../AppData/Local/Yarn/Berry/cache/motion-dom-npm-15.0.3-e7602176c5-10c0.zip/node_modules/motion-dom/",\
+        "packageDependencies": [\
+          ["motion-dom", "npm:15.0.3"],\
+          ["motion-utils", "npm:15.0.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["motion-utils", [\
+      ["npm:15.0.0", {\
+        "packageLocation": "../../../AppData/Local/Yarn/Berry/cache/motion-utils-npm-15.0.0-57306eaf6f-10c0.zip/node_modules/motion-utils/",\
+        "packageDependencies": [\
+          ["motion-utils", "npm:15.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\

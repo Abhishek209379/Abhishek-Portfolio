@@ -1,48 +1,44 @@
-import { useEffect, useState } from 'react'
-import { useReveal } from '../hooks/useReveal'
+import { useEffect, useRef } from 'react'
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from 'motion/react'
 
-// Animates "20%", "5+", "6" style values by counting the numeric part
-// up from zero once the element scrolls into view, keeping any suffix.
-function CountUp({ value, duration = 1200 }) {
-  const [ref, visible] = useReveal()
-  const [display, setDisplay] = useState(value)
-
+function CountUp({ value, duration = 1.35 }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const reduced = useReducedMotion()
   const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/)
-  const target = match ? parseFloat(match[1]) : null
+  const target = match ? parseFloat(match[1]) : 0
   const suffix = match ? match[2] : ''
   const decimals = match && match[1].includes('.') ? match[1].split('.')[1].length : 0
 
+  const count = useMotionValue(0)
+  const display = useTransform(count, (latest) => `${Number(latest).toFixed(decimals)}${suffix}`)
+
   useEffect(() => {
-    if (!visible || target === null) return undefined
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReduced) {
-      setDisplay(`${target}${suffix}`)
+    if (!inView) return undefined
+    if (reduced) {
+      count.set(target)
       return undefined
     }
+    const controls = animate(count, target, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+    })
+    return () => controls.stop()
+  }, [inView, reduced, count, target, duration])
 
-    let frame
-    const start = performance.now()
-
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1)
-      const eased = 1 - (1 - progress) ** 3
-      const current = (target * eased).toFixed(decimals)
-      setDisplay(`${current}${suffix}`)
-      if (progress < 1) frame = requestAnimationFrame(tick)
-    }
-
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [visible, target, suffix, decimals, duration])
+  if (!match) return <span>{value}</span>
 
   return (
-    <span ref={ref} className="count-up">
-      {target === null ? value : display}
-    </span>
+    <motion.span ref={ref} className="count-up">
+      {display}
+    </motion.span>
   )
 }
 
